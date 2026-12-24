@@ -1,0 +1,173 @@
+/* Styles for brohmarr.github.io */
+
+@font-face { font-family: "Fira Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/fira-sans-400.woff2") format("woff2"); }
+@font-face { font-family: "Fira Sans"; font-style: normal; font-weight: 500; font-display: swap; src: url("fonts/fira-sans-500.woff2") format("woff2"); }
+@font-face { font-family: "Fira Sans"; font-style: normal; font-weight: 700; font-display: swap; src: url("fonts/fira-sans-700.woff2") format("woff2"); }
+@font-face { font-family: "Fira Code"; font-style: normal; font-weight: 500; font-display: swap; src: url("fonts/fira-code-500.woff2") format("woff2"); }
+
+/* Colors: light theme by default, dark theme from the system setting or the switch. */
+:root {
+  color-scheme: light;
+  --bg-canvas: #f4ebe2;
+  --bg-surface: #fbf6f0;
+  --text-primary: #332725;
+  --text-secondary: #4f3a36;
+  --text-muted: #6b4d46;
+  --text-link: #6a2900;
+  --accent: #8b3809;
+  --on-accent: #fff5ec;
+  --glow: #d0603d;
+  --focus-ring: #aa4b25;
+  --shadow-card: 0 1px 2px rgba(60, 35, 25, 0.10), 0 8px 24px rgba(60, 35, 25, 0.10);
+  --glow-strength: 16%;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg-canvas: #201918;
+    --bg-surface: #332725;
+    --text-primary: #f4ebe2;
+    --text-secondary: #e7d8cb;
+    --text-muted: #cfb9ab;
+    --text-link: #fca67f;
+    --accent: #fca67f;
+    --on-accent: #491a00;
+    --glow: #f27a5a;
+    --focus-ring: #fca67f;
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.5), 0 8px 24px rgba(0, 0, 0, 0.35);
+    --glow-strength: 12%;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-canvas: #201918;
+  --bg-surface: #332725;
+  --text-primary: #f4ebe2;
+  --text-secondary: #e7d8cb;
+  --text-muted: #cfb9ab;
+  --text-link: #fca67f;
+  --accent: #fca67f;
+  --on-accent: #491a00;
+  --glow: #f27a5a;
+  --focus-ring: #fca67f;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.5), 0 8px 24px rgba(0, 0, 0, 0.35);
+  --glow-strength: 12%;
+}
+
+:root {
+  --font-sans: "Fira Sans", system-ui, "Segoe UI", sans-serif;
+  --font-mono: "Fira Code", ui-monospace, Menlo, monospace;
+  --radius-sm: 10px; --radius-md: 12px; --radius-xl: 24px;
+  --card-width: 32.5rem; /* the room at 4x */
+  --card-pad: 1.5rem;
+}
+@media (min-width: 40rem) { :root { --card-pad: 2rem; } }
+
+/* Base */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text-primary);
+  font: 400 1.125rem/1.55 var(--font-sans);
+  /* The lamp's glow behind the card: a background, so it never widens the page. */
+  background:
+    radial-gradient(56rem 36rem at 50% 14rem, color-mix(in srgb, var(--glow) var(--glow-strength), transparent), transparent 70%)
+    var(--bg-canvas);
+  padding: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) max(2rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+}
+h1, h2, p, ul, figure { margin: 0; }
+ul { padding: 0; list-style: none; }
+img { max-width: 100%; }
+a { color: var(--text-link); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; border-radius: 2px; }
+[hidden] { display: none !important; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+svg { fill: currentColor; flex: none; }
+.skip { position: absolute; left: 1rem; top: 1rem; z-index: 10; padding: 0.75rem 1rem; border-radius: var(--radius-sm); background: var(--accent); color: var(--on-accent); font-weight: 500; transform: translateY(-200%); }
+.skip:focus { transform: none; }
+
+/* Top bar: language, animation and theme */
+.topbar, .card, .site-footer { max-width: var(--card-width); margin-inline: auto; }
+.topbar { display: flex; justify-content: flex-end; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem; }
+.ctl {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  min-width: 2.75rem; min-height: 2.75rem; padding: 0 0.625rem;
+  border: 0; border-radius: var(--radius-sm);
+  background: var(--bg-surface); color: var(--text-primary);
+  font: 500 1rem/1 var(--font-sans); cursor: pointer;
+}
+.ctl svg { width: 1.5rem; height: 1.5rem; }
+a.ctl { background: none; color: var(--text-link); text-decoration: underline; text-decoration-thickness: 1px; }
+.ctl-motion { padding-inline: 0.625rem 0.875rem; }
+.icon-to-dark, .icon-play { display: none; }
+:root[data-active-theme="light"] .icon-to-light { display: none; }
+:root[data-active-theme="light"] .icon-to-dark { display: block; }
+.ctl-motion[data-state="paused"] .icon-pause { display: none; }
+.ctl-motion[data-state="paused"] .icon-play { display: block; }
+
+/* The card */
+.card { background: var(--bg-surface); border-radius: var(--radius-xl); box-shadow: var(--shadow-card); overflow: hidden; }
+.scene { background: var(--bg-canvas); line-height: 0; overflow: hidden; }
+.scene canvas, .scene-still { display: block; image-rendering: pixelated; image-rendering: crisp-edges; }
+.scene-still { width: 100%; height: auto; }
+.card-body { padding: var(--card-pad); }
+
+/* Name block: as tall as the photo beside it, name on the top edge, handle on the bottom edge. */
+.id { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1rem; }
+.photo { display: block; width: 6rem; height: 6rem; object-fit: cover; border-radius: var(--radius-md); }
+/* The photo comes from GitHub; without it the name block takes the whole row. */
+.id.no-photo { grid-template-columns: minmax(0, 1fr); }
+.id.no-photo .id-text { gap: 1rem; }
+.id-text { display: flex; flex-direction: column; justify-content: space-between; min-width: 0; }
+.name { font-size: 2rem; line-height: 1; font-weight: 700; letter-spacing: -0.01em; overflow-wrap: anywhere; padding-top: 0.0625rem; }
+.name::after { content: ""; display: block; width: 2rem; height: 4px; border-radius: 2px; background: var(--accent); margin-top: 0.625rem; }
+.handle { font: 500 1.25rem/1 var(--font-mono); color: var(--text-muted); padding-bottom: 0.125rem; }
+
+.bio { margin-top: 1.25rem; font-size: 1.25rem; line-height: 1.4; }
+.stats { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; margin-top: 0.5rem; font-size: 1rem; color: var(--text-muted); }
+.stats strong { color: var(--text-primary); font-weight: 500; }
+
+.pinned-h { margin-top: 1.75rem; font-size: 1.125rem; font-weight: 700; line-height: 1.4; }
+.pinned { display: grid; gap: 0.75rem; margin-top: 0.5rem; }
+.pinned a { font-weight: 500; overflow-wrap: anywhere; display: inline-block; padding-block: 0.6rem; margin-block: -0.6rem; }
+.pinned .desc { display: block; font-size: 1rem; line-height: 1.5; color: var(--text-secondary); }
+
+.actions { margin-top: 1.75rem; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  min-height: 3rem; padding: 0.5rem 1.25rem; border-radius: var(--radius-md);
+  font: 500 1.125rem/1.2 var(--font-sans); text-decoration: none; text-align: center;
+}
+.btn svg { width: 1.5rem; height: 1.5rem; }
+.btn-primary { background: var(--accent); color: var(--on-accent); }
+.btn-primary:hover { background: color-mix(in srgb, var(--accent) 88%, var(--text-primary)); }
+.actions .btn { width: 100%; }
+
+.contact { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin-top: 1rem; font-size: 1rem; }
+.contact a { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; overflow-wrap: anywhere; }
+.contact svg { width: 1.25rem; height: 1.25rem; color: var(--text-muted); }
+
+/* Footer */
+.site-footer { margin-top: 1.5rem; text-align: center; color: var(--text-muted); font-size: 0.875rem; line-height: 1.5; display: grid; gap: 0.5rem; }
+.credit { font: 500 1rem/1.5 var(--font-mono); }
+.credit .at { color: var(--accent); }
+.site-footer a { display: inline-block; padding-block: 0.75rem; margin-block: -0.75rem; }
+
+/* Page not found */
+.notfound .card-body { display: grid; gap: 2.5rem; }
+.notfound h1, .notfound h2 { font-size: 2rem; line-height: 1.2; font-weight: 700; }
+.notfound p { margin-top: 0.75rem; color: var(--text-secondary); }
+.notfound .btn { margin-top: 1.25rem; }
+
+/* Phones: the card meets the screen edges, so the room can show at 3x. */
+@media (max-width: 29.99rem) {
+  body { padding-inline: 0; }
+  .topbar { padding-left: max(1rem, env(safe-area-inset-left)); padding-right: max(1rem, env(safe-area-inset-right)); }
+  .card { border-radius: var(--radius-xl) var(--radius-xl) 0 0; }
+  .site-footer { padding-inline: 1rem; }
+}
+@media (min-width: 40rem) { body { padding-top: 2rem; } }
